@@ -6,6 +6,7 @@ My zsh configuration for macOS (Apple Silicon), built on [Oh My Zsh](https://ohm
 | --- | --- |
 | `.zshrc` | Interactive shell: theme, plugins, completion, history, aliases |
 | `.zprofile` | Login shell: `PATH`, Homebrew, MacPorts, pyenv, editor, locale |
+| `.p10k.zsh` | Powerlevel10k prompt style (run `p10k configure` to make your own) |
 
 ## Requirements
 
@@ -30,7 +31,7 @@ Back up your existing files first; the copy overwrites them.
 ```sh
 git clone https://github.com/abhinayrimil/dotfiles.git
 cd dotfiles
-for f in .zshrc .zprofile; do
+for f in .zshrc .zprofile .p10k.zsh; do
   [ -f ~/"$f" ] && cp ~/"$f" ~/"$f.backup"
   cp "$f" ~/"$f"
 done
@@ -41,5 +42,4 @@ exec zsh -l
 
 - `.zshrc` sources `~/.local/bin/env` without checking that it exists. Remove that line if you don't have the file.
 - The Docker, VS Code, MacPorts and Google Cloud SDK lines are optional. Remove or adjust any you don't use.
-- The Powerlevel10k config (`~/.p10k.zsh`) is not included. Run `p10k configure` to create one.
 - No secrets belong here. Keep them in an untracked file.
